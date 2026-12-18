@@ -19,54 +19,14 @@
     }
     .heart { font-size: 34px; margin-bottom: 18px; }
     h1 { font-size: clamp(2.2rem, 8vw, 3.5rem); margin: 0 0 18px; }
-    p { font-size: clamp(1.15rem, 4vw, 1.5rem); line-height: 1.5; margin: 0 0 30px; }
-    #countdown { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .unit {
-      min-width: 105px; padding: 18px 12px; border-radius: 16px;
-      background: #fae7ed; border: 1px solid #f0cbd7;
-    }
-    .number { display: block; font: bold clamp(1.8rem, 6vw, 2.5rem) Arial, sans-serif; }
-    .label { display: block; margin-top: 6px; font: .85rem Arial, sans-serif; color: #89586a; }
-    #finished { margin-top: 24px; font-size: 1.2rem; }
+    p { font-size: clamp(1.15rem, 4vw, 1.5rem); line-height: 1.5; margin: 0; }
   </style>
 </head>
 <body>
   <main>
     <div class="heart">❤️</div>
     <h1>¡Enhorabuena!</h1>
-    <p>Recibirás tu calendario en:</p>
-    <div id="countdown" aria-live="polite">
-      <div class="unit"><span class="number" id="days">0</span><span class="label">DÍAS</span></div>
-      <div class="unit"><span class="number" id="hours">00</span><span class="label">HORAS</span></div>
-      <div class="unit"><span class="number" id="minutes">00</span><span class="label">MINUTOS</span></div>
-      <div class="unit"><span class="number" id="seconds">00</span><span class="label">SEGUNDOS</span></div>
-    </div>
-    <div id="finished" hidden>¡Ya ha llegado el momento! 💝</div>
+    <p>Ven a recibir tu calendario</p>
   </main>
-  <script>
-    // 19 de diciembre de 2026 a las 18:00, hora local del dispositivo.
-    const target = new Date(2026, 11, 19, 18, 0, 0).getTime();
-    const ids = ["days", "hours", "minutes", "seconds"];
-    function updateCountdown() {
-      const remaining = target - Date.now();
-      if (remaining <= 0) {
-        document.getElementById("countdown").hidden = true;
-        document.getElementById("finished").hidden = false;
-        clearInterval(timer);
-        return;
-      }
-      const values = [
-        Math.floor(remaining / 86400000),
-        Math.floor((remaining % 86400000) / 3600000),
-        Math.floor((remaining % 3600000) / 60000),
-        Math.floor((remaining % 60000) / 1000)
-      ];
-      values.forEach((value, i) => {
-        document.getElementById(ids[i]).textContent = i === 0 ? value : String(value).padStart(2, "0");
-      });
-    }
-    updateCountdown();
-    const timer = setInterval(updateCountdown, 1000);
-  </script>
 </body>
 </html>
